@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old Money Watches - Quiet Luxury Boutique</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Configuración de colores personalizados para Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        graphite: '#1A1A1A',
+                        cream: '#F5E6CA',
+                        midnight: '#0A192F',
+                        gold: '#C5A059',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ajustes de selección de texto */
+        ::selection {
+            background-color: #C5A059;
+            color: #1A1A1A;
+        }
+    </style>
+</head>
+<body class="bg-graphite text-cream font-sans antialiased">
+
+    <!-- --- NAVBAR BOUTIQUE --- -->
+    <nav class="fixed top-0 z-50 w-full border-b border-gold/20 bg-graphite/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo Monograma -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="border border-gold p-1.5 flex items-center justify-center transition-colors duration-500 group-hover:bg-gold">
+                        <span class="font-serif text-xl tracking-widest text-gold transition-colors duration-500 group-hover:text-graphite">OMW</span>
+                    </div>
+                    <span class="ml-4 font-serif text-lg tracking-[0.2em] hidden sm:block text-cream">OLD MONEY WATCHES</span>
+                </div>
+
+                <!-- Enlaces Desktop -->
+                <div class="hidden md:flex space-x-10 items-center text-xs tracking-[0.2em] uppercase font-light">
+                    <button onclick="setFilter('Todos')" id="btn-Todos" class="filter-btn transition-all duration-300 pb-1 border-b-2 border-gold text-gold">Colección</button>
+                    <button onclick="setFilter('Hombre')" id="btn-Hombre" class="filter-btn transition-all duration-300 pb-1 border-b-2 border-transparent hover:text-gold">Caballeros</button>
+                    <button onclick="setFilter('Mujer')" id="btn-Mujer" class="filter-btn transition-all duration-300 pb-1 border-b-2 border-transparent hover:text-gold">Damas</button>
+                </div>
+
+                <!-- Botón de Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gold focus:outline-none">
+                        <!-- Icono de Menú Hamburguesa (SVG) -->
+                        <svg id="menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <!-- Icono Cerrar (SVG) -->
+                        <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gold/20 bg-graphite">
+            <div class="px-4 py-6 space-y-6 flex flex-col items-center">
+                <button onclick="setFilter('Todos'); toggleMobileMenu()" class="text-sm tracking-[0.2em] uppercase text-cream hover:text-gold transition-colors">Explorar Colección</button>
+                <button onclick="setFilter('Hombre'); toggleMobileMenu()" class="text-sm tracking-[0.2em] uppercase text-cream hover:text-gold transition-colors">Para Caballeros</button>
+                <button onclick="setFilter('Mujer'); toggleMobileMenu()" class="text-sm tracking-[0.2em] uppercase text-cream hover:text-gold transition-colors">Para Damas</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- --- HERO SECTION --- -->
+    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-black">
+            <img 
+                src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=1920&q=80" 
+                alt="Watch Macro" 
+                class="w-full h-full object-cover opacity-40 mix-blend-luminosity"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/80"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto flex flex-col items-center mt-16">
+            <!-- Icono Reloj (SVG) -->
+            <svg class="w-8 h-8 text-gold mb-6" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+            </svg>
+            <h1 class="text-4xl md:text-7xl font-serif text-cream mb-6 leading-tight">
+                El arte del <br>
+                <span class="text-gold italic font-normal">Lujo Discreto</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base font-light mb-10 max-w-lg mx-auto leading-relaxed tracking-wide">
+                Transformamos coleccionistas en guardianes del tiempo. Descubre nuestra curaduría exclusiva de piezas atemporales.
+            </p>
+            <a 
+                href="#collection"
+                class="border border-gold text-gold hover:bg-gold hover:text-graphite transition-all duration-500 px-8 py-3 tracking-[0.2em] uppercase text-xs flex items-center group"
+            >
+                Ver Catálogo
+                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- --- TRUST BANNER --- -->
+    <div class="bg-midnight border-y border-gold/20 py-6">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-center items-center text-gold text-[10px] uppercase tracking-[0.25em] space-y-4 md:space-y-0 md:space-x-16 text-center">
+            <div class="flex items-center space-x-3">
+                <!-- Globo de envío (SVG) -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-.778.099-1.533.284-2.253"></path>
+                </svg>
+                <span>Envíos Internacionales</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <!-- Escudo check (SVG) -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"></path>
+                </svg>
+                <span>Garantía de Autenticidad</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- SECCIÓN DE PRODUCTOS --- -->
+    <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        
+        <div class="flex items-center justify-between mb-16">
+            <h2 class="text-3xl font-serif text-cream">Selección <span class="text-gold italic">OMW</span></h2>
+            <div class="h-[1px] bg-gold/30 flex-grow ml-8 hidden md:block"></div>
+        </div>
+
+        <!-- Grid de Relojes -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+            <!-- Los productos se inyectarán dinámicamente con JavaScript -->
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer class="bg-midnight pt-20 pb-10 border-t border-gold/20">
+        <div class="max-w-5xl mx-auto px-4 text-center flex flex-col items-center">
+            <div class="border border-gold p-2 mb-8">
+                <span class="font-serif text-3xl tracking-widest text-gold">OMW</span>
+            </div>
+            
+            <p class="font-serif italic text-lg text-gray-400 mb-10 max-w-md">
+                "No se trata de gritar que vendes relojes, sino de susurrar que tienes los mejores."
+            </p>
+
+            <div class="flex space-x-6 mb-12 text-[10px] uppercase tracking-[0.2em] text-gold">
+                <a href="#" class="hover:text-cream transition-colors">Instagram</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-cream transition-colors">Contacto</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-cream transition-colors">Aviso Legal</a>
+            </div>
+            
+            <p class="text-[10px] uppercase tracking-widest text-gray-500 border-t border-gray-800 pt-8 w-full max-w-xs">
+                &copy; <span id="current-year"></span> OLD MONEY WATCHES.
+            </p>
+        </div>
+    </footer>
+
+    <!-- --- INTERACCIONES & CONTROLADOR DE DATOS (JAVASCRIPT) --- -->
+    <script>
+        // CONFIGURA TU NÚMERO DE WHATSAPP AQUÍ (Con código de país, ej: 58 para Venezuela)
+        const WHATSAPP_NUMBER = "584120000000"; 
+
+        // Base de Datos de Relojes
+        const PRODUCTS = [
+            {
+                id: 1,
+                brand: 'Pagani Design',
+                name: 'Chronograph Royal',
+                price: 150,
+                gender: 'Hombre',
+                description: 'Esfera texturizada que evoca la precisión de las carreras clásicas. La inversión perfecta para el caballero contemporáneo.',
+                image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                brand: 'Casio',
+                name: 'Vintage Gold AQ-230',
+                price: 65,
+                gender: 'Mujer',
+                description: 'La fusión perfecta entre lo analógico y lo digital. Un clásico vintage en tono dorado que trasciende tendencias con su caja rectangular estilizada.',
+                image: 'https://www.watchpilot.com/cdn/shop/products/digital-watch-casio-vintage-unisex-gold-watch-aq-230ga-9dmqyes-3_1200x1200.jpg?v=1680867378'
+            },
+            {
+                id: 3,
+                brand: 'Curren',
+                name: 'Midnight Executive',
+                price: 45,
+                gender: 'Hombre',
+                description: 'Diseñado para la sala de juntas. Captura la esencia del profesionalismo corporativo y la autoridad.',
+                image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                brand: 'Poedagar',
+                name: 'Lumière Diamond',
+                price: 85,
+                gender: 'Mujer',
+                description: 'Delicadeza y herencia. Detalles sutiles y acabados pulidos a mano, ideal para galas y eventos de etiqueta.',
+                image: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 5,
+                brand: 'Pagani Design',
+                name: 'Abyss Diver',
+                price: 180,
+                gender: 'Hombre',
+                description: 'Construido para las profundidades. Acero inoxidable de grado quirúrgico que susurra suprema calidad.',
+                image: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 6,
+                brand: 'Casio',
+                name: 'Tank Classic',
+                price: 55,
+                gender: 'Mujer',
+                description: 'Silueta rectangular inconfundible. Un guiño a la alta relojería europea que aporta estatus inmediato.',
+                image: 'https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        let currentFilter = 'Todos';
+
+        // Inicializar sitio web
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+        });
+
+        // Alternar Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        // Cambiar Filtro
+        function setFilter(gender) {
+            currentFilter = gender;
+            
+            // Actualizar apariencia de botones del navbar
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('border-gold', 'text-gold');
+                btn.classList.add('border-transparent');
+            });
+
+            const activeBtn = document.getElementById(`btn-${gender}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent');
+                activeBtn.classList.add('border-gold', 'text-gold');
+            }
+
+            renderProducts();
+        }
+
+        // Crear mensaje y redirigir a WhatsApp
+        function handleWhatsAppOrder(id) {
+            const product = PRODUCTS.find(p => p.id === id);
+            if (!product) return;
+            
+            const message = `Hola, me gustaría recibir asesoría sobre la pieza: ${product.brand} ${product.name} ($${product.price}).`;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Renderizar Catálogo de Productos
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = ''; // Limpiar catálogo anterior
+
+            const filtered = PRODUCTS.filter(p => currentFilter === 'Todos' || p.gender === currentFilter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "group relative flex flex-col bg-[#222222] border border-[#333333] hover:border-gold transition-colors duration-500";
+                
+                card.innerHTML = `
+                    <!-- Imagen del reloj -->
+                    <div class="relative aspect-[3/4] overflow-hidden bg-black p-4">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.brand} ${product.name}" 
+                            class="w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80';"
+                        >
+                        <div class="absolute top-6 left-6 z-10">
+                            <span class="text-graphite bg-gold text-[10px] uppercase tracking-[0.2em] font-semibold px-3 py-1">
+                                ${product.brand}
+                            </span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#222222] via-transparent to-transparent opacity-90"></div>
+                    </div>
+                    
+                    <!-- Información y Botón -->
+                    <div class="relative z-20 -mt-16 p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-end mb-4">
+                            <h3 class="font-serif text-2xl text-cream">${product.name}</h3>
+                            <span class="font-serif text-xl text-gold">${product.gender === 'Mujer' ? 'Dama' : 'Caballero'} • $${product.price}</span>
+                        </div>
+                        
+                        <p class="font-sans font-light text-sm text-gray-400 mb-8 leading-relaxed flex-grow">
+                            ${product.description}
+                        </p>
+                        
+                        <button 
+                            onclick="handleWhatsAppOrder(${product.id})"
+                            class="w-full flex items-center justify-center space-x-3 bg-transparent border border-gold text-gold hover:bg-gold hover:text-graphite transition-all duration-300 py-3 tracking-[0.15em] uppercase text-xs font-medium"
+                        >
+                            <!-- Icono WhatsApp (SVG) -->
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            <span>Consultar Disponibilidad</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
